@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding Assistant | Study Spark</title>
+  <link rel="shortcut icon" href="./Images/Logo/Logo4.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    /* === Branding Colors === */
+    :root {
+      --primary-green: #1dbaa0;
+      --secondary-green: #4bbe7d;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--primary-green) !important;
+      border-color: var(--primary-green) !important;
+    }
+    .btn-primary:hover {
+      background-color: #17a48d !important; /* darker hover */
+      border-color: #17a48d !important;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      background-color: var(--secondary-green) !important;
+    }
+
+    /* Chat Header */
+    .card-header {
+      background-color: var(--primary-green) !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--secondary-green);
+      color: #fff;
+    }
+    .hero p {
+      color: #f0f0f0;
+    }
+
+    /* Green buttons for mic & speaker */
+    #micBtn, #speakBtn {
+      background-color: #4bbe7d !important;
+      border-color: #4bbe7d !important;
+      color: white !important;
+    }
+    #micBtn:hover, #speakBtn:hover {
+      background-color: #3aa867 !important;
+      border-color: #3aa867 !important;
+    }
+
+    /* White hero button */
+    .hero .btn-primary {
+      background-color: white !important;
+      border-color: white !important;
+      color: #333 !important; /* Dark text so it's readable */
+    }
+    .hero .btn-primary:hover {
+      background-color: #f0f0f0 !important;
+      border-color: #f0f0f0 !important;
+      color: #111 !important;
+    }
+
+    /* Chatbox styling */
+    .chat-box {
+      height: 400px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      overflow-y: auto;
+      background-color: #f9f9f9;
+    }
+    .chat-message.bot { color: var(--primary-green); }
+    .chat-message.user { text-align: right; color: var(--secondary-green); }
+
+    /* Timeline structure */
+    .timeline {
+      position: relative;
+      margin: 0 auto;
+      padding: 1rem 0;
+      max-width: 700px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 30px;
+      width: 4px;
+      height: 100%;
+      background: #dee2e6;
+    }
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 15px;
+      z-index: 1;
+    }
+    .step-content {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      flex-grow: 1;
+    }
+
+    /* Different green shades */
+    .step-green1 { background: #4bbe7d; color: #fff; }
+    .step-green2 { background: #1dbaa0; color: #fff; }
+    .step-green3 { background: #2ecc71; color: #fff; }
+    .step-green4 { background: #27ae60; color: #fff; }
+    .step-green5 { background: #16a085; color: #fff; }
+
+    /* Step number styling */
+    .step-number {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 15px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Highlight active step with pin-drop effect */
+    .timeline-step.active .step-number {
+      border: 3px solid #ffcc00;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+        <a class="navbar-brand" href="./index.html">
+            <img src="./Images/Logo/SparkStudy.png" class="me-3 service-icon" width="300px" alt="Study Spark Logo"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a href="./trainingportal.html" class="nav-link">Training Portal</a></li>
+            <li class="nav-item"><a href="./community.html" class="nav-link">Community</a></li>
+            <li class="nav-item"><a href="./knowlagebase.html" class="nav-link">Knowledge Base</a></li>
+            <li class="nav-item"><a href="./support.html" class="nav-link"><img src="./Images/Icons/Support.png" width="20" alt="Support"></a></li>
+            </ul>
+        </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Hero Section -->
+  <section class="hero text-center py-5 mb-4" style="background-color: var(--secondary-green);">
+    <div class="container text-white" style="padding: 40px; border-radius: 10px; background-color: rgba(0,0,0,0.1);">
+      <h1 class="display-4 fw-normal">Welcome to Your Onboarding Journey 🚀</h1>
+      <p class="lead">Let Sparky guide you step-by-step so you can unlock your full potential.</p>
+      <div class="mt-3">
+        <a href="#chatBox" class="btn btn-primary btn-lg mt-3">Chat Now</a>
+      </div>
+    </div>
+  </section>
+
+    <!-- Step-by-Step Roadmap -->
+    <section class="container my-5">
+      <h2 class="text-center mb-4 fw-bold">Your Onboarding Journey</h2>
+      <div class="timeline">
+        
+        <!-- Step 1 -->
+        <div class="timeline-step">
+          <div class="step-number step-green1">1</div>
+          <div class="step-content">
+            <h5>👋 Welcome & Setup</h5>
+            <p class="text-muted">Get started by completing your profile and setting up your access to company systems.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step active">
+          <div class="step-number step-green2">📍2</div>
+          <div class="step-content">
+            <h5>🏢 Company Orientation</h5>
+            <p class="text-muted">Learn about our mission, values, and culture. Understand how your role fits into the bigger picture.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step">
+          <div class="step-number step-green3">3</div>
+          <div class="step-content">
+            <h5>🛠 Tools & Training</h5>
+            <p class="text-muted">Get hands-on with the tools, platforms, and processes you’ll be using in your role.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-step">
+          <div class="step-number step-green4">4</div>
+          <div class="step-content">
+            <h5>🤝 Team Collaboration</h5>
+            <p class="text-muted">Connect with your team, join projects, and start contributing with guidance from mentors.</p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="timeline-step">
+          <div class="step-number step-green5">5</div>
+          <div class="step-content">
+            <h5>🏆 Growth & Certification</h5>
+            <p class="text-muted">Complete your onboarding journey, earn recognition, and unlock opportunities to improve your skills.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- Main Section -->
+  <main class="container py-5">
+    <!-- Progress Bar -->
+    <div class="mb-4">
+      <label for="progressBar" class="form-label">Onboarding Progress</label>
+      <div class="progress" style="height: 20px;">
+        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+          20%
+        </div>
+      </div>
+    </div>
+
+    <!-- Chatbot Section -->
+    <div class="card shadow">
+      <div class="card-header text-white">
+        <strong>Sparky</strong>
+      </div>
+      <div class="card-body chat-box" id="chatBox">
+        <div class="chat-message bot">👋 Welcome! I’ll guide you through the onboarding process. What’s your name?</div>
+      </div>
+      <div class="card-footer d-flex">
+        <input id="userInput" type="text" class="form-control me-2" placeholder="Type your message...">
+        <button id="micBtn" class="btn me-2" onclick="startListening()">🎤</button>
+        <button id="speakBtn" class="btn me-2" onclick="readChat()">🔊</button>
+        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </main>
+
+    <!-- Footer -->
+    <footer class="text-white text-center py-3 mt-auto" style="background-color: #184029;">
+        <p class="mb-0">&copy; 2025 Spark Study. All rights reserved.</p>
+    </footer>
+
+
+  <!-- JS -->
+  <script>
+    const chatBox = document.getElementById('chatBox');
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      // Add user message
+      appendMessage(message, 'user');
+
+      // Fake bot reply (replace with AI API later)
+      setTimeout(() => {
+        appendMessage("Thanks for sharing! Let's move to the next step ✅", 'bot');
+        updateProgress(40);
+      }, 1000);
+
+      input.value = '';
+    }
+
+    function appendMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'chat-message ' + sender;
+      msgDiv.innerText = text;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function updateProgress(percent) {
+      const progressBar = document.getElementById('progressBar');
+      progressBar.style.width = percent + '%';
+      progressBar.innerText = percent + '%';
+    }
+
+    // 🎤 Speech-to-Text
+  function startListening() {
+    if (!('webkitSpeechRecognition' in window)) {
+      alert("Sorry, your browser doesn't support speech recognition.");
+      return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+
+    recognition.onresult = function(event) {
+      document.getElementById("userInput").value = event.results[0][0].transcript;
+    };
+
+    recognition.start();
+  }
+
+  // 🔊 Text-to-Speech
+  function readChat() {
+    const chatBox = document.getElementById("chatBox");
+    const messages = chatBox.querySelectorAll(".chat-message");
+    let lastMessage = messages[messages.length - 1].innerText;
+
+    const speech = new SpeechSynthesisUtterance(lastMessage);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+  }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

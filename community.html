@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community | Study Spark</title>
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js"></script>
+  <script src="https://files.bpcontent.cloud/2025/08/23/09/20250823093514-4GIOBZIN.js" defer></script>
+  <script>
+    window.botpressWebChat.init({
+      host: 'https://cdn.botpress.cloud',
+      botId:   '4GIOBZIN',
+      messagingUrl: 'https://messaging.botpress.cloud',
+      clientId: 'c355bfa0-ce5a-424c-974d-75b46752feb4',  // if your bot requires authentication
+      botName: 'Sparky',  // optional display name
+      showPoweredBy: false,           // toggle Botpress branding
+      enableReset: true               // allow users to restart
+    });
+  </script>
+  <style>
+    /* === Branding Colors === */
+    :root {
+      --primary-green: #1dbaa0;
+      --secondary-green: #4bbe7d;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--secondary-green) !important;
+      border-color: var(--secondary-green) !important;
+    }
+    .btn-primary:hover {
+      background-color: #3aa867 !important;
+      border-color: #3aa867 !important;
+    }
+    .btn-secondary {
+      background-color: var(--primary-green) !important;
+      border-color: var(--primary-green) !important;
+    }
+    .btn-secondary:hover {
+      background-color: #17a48d !important;
+      border-color: #17a48d !important;
+    }
+
+    /* Tabs */
+    .nav-tabs .nav-link.active {
+      background-color: var(--secondary-green) !important;
+      color: #fff !important;
+      border: none;
+    }
+    .nav-tabs .nav-link {
+      color: var(--primary-green);
+      font-weight: 500;
+    }
+    .nav-tabs .nav-link:hover {
+      color: var(--secondary-green);
+    }
+
+    /* Chat box style */
+    .chat-box {
+      width: 100%;
+      height: 300px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      overflow-y: auto;
+      background-color: #f9f9f9;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+
+    .chat-message {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .chat-message:last-child {
+      border-bottom: none;
+    }
+
+    .chat-message .meta {
+      font-size: 0.85rem;
+      color: var(--primary-green);
+    }
+
+    .chat-message .text {
+      margin-top: 2px;
+      color: #333;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar (Original Style) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">
+        <img src="./Images/Logo/SparkStudy.png" class="me-3 service-icon" width="300px" alt="Study Spark Logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="./trainingportal.html" class="nav-link">Training Portal</a></li>
+          <li class="nav-item"><a href="./community.html" class="nav-link">Community</a></li>
+          <li class="nav-item"><a href="./knowlagebase.html" class="nav-link">Knowledge Base</a></li>
+          <li class="nav-item"><a href="./support.html" class="nav-link"><img src="./Images/Icons/Support.png" width="20" alt="Support"></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero text-center py-5 mb-4" style="background-color: var(--secondary-green);">
+    <div class="container text-white" style="padding: 40px; border-radius: 10px; background-color: rgba(0,0,0,0.1);">
+      <h1 class="display-4 fw-normal">Welcome to the Spark Study Community 🤝</h1>
+      <p class="lead">Get support from fellow staff members through our Community Chat or reach out to them directly via contact details.</p>
+    </div>
+  </section>
+
+  <!-- Body Section -->
+  <main class="container pt-5 flex-grow-1">
+    <!-- Tabs -->
+    <ul class="nav nav-tabs justify-content-center mb-4" id="featureTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="chatbot-tab" data-bs-toggle="tab" data-bs-target="#chatbot" type="button" role="tab">
+          Community Chat
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="benefits-tab" data-bs-toggle="tab" data-bs-target="#benefits" type="button" role="tab">
+          Staff Contact
+        </button>
+      </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content pb-5" id="featureTabsContent">
+      <!-- Community Chat -->
+      <div class="tab-pane fade show active" id="chatbot" role="tabpanel">
+        <h3 style="color: var(--primary-green);">Community Chat</h3>
+        <p>Interact with others, share experiences, and provide support in a safe environment.</p>
+
+        <!-- Chat inputs -->
+        <div class="row g-2 mb-3">
+          <div class="col-md-3">
+            <input id="usernameInput" class="form-control" placeholder="Username" />
+          </div>
+          <div class="col-md-7">
+            <input id="messageInput" class="form-control" placeholder="Type your message" />
+          </div>
+          <div class="col-md-2 d-grid">
+            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+
+        <!-- Chat messages -->
+        <div class="chat-box" id="chatBox"></div>
+      </div>
+
+      <!-- Staff Contact -->
+      <div class="tab-pane fade" id="benefits" role="tabpanel">
+        <h3 style="color: var(--primary-green);">Staff Members</h3>
+        <p>Contact and interact with our dedicated staff members. Our team is here to support your journey.</p>
+
+        <div class="row text-center">
+          <div class="col-lg-4 mb-4">
+            <img src="./Images/Icons/Support.png" width="100px" class="rounded-circle mb-3" alt="Alice Johnson">
+            <h5>Alice Johnson</h5>
+            <p>Onboarding Specialist – helps new members get started smoothly and efficiently.</p>
+            <a class="btn btn-secondary btn-sm" href="#">Contact »</a>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <img src="./Images/Icons/Support.png" width="100px" class="rounded-circle mb-3" alt="Michael Smith">
+            <h5>Michael Smith</h5>
+            <p>Community Manager – coordinates discussions and ensures a welcoming environment.</p>
+            <a class="btn btn-secondary btn-sm" href="#">Contact »</a>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <img src="./Images/Icons/Support.png" width="100px" class="rounded-circle mb-3" alt="Sofia Lee">
+            <h5>Sofia Lee</h5>
+            <p>Support Coordinator – provides guidance on resources, wellness, and productivity tools.</p>
+            <a class="btn btn-secondary btn-sm" href="#">Contact »</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <!-- Footer -->
+    <footer class="text-white text-center py-3 mt-auto" style="background-color: #184029;">
+        <p class="mb-0">&copy; 2025 Your Company. All rights reserved.</p>
+    </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Load saved messages
+    window.onload = function () {
+      const messages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+      messages.forEach(msg => appendMessage(msg));
+    };
+
+    // Send message with Enter key
+    document.getElementById('messageInput').addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Send message function
+    function sendMessage() {
+      const username = document.getElementById('usernameInput').value.trim();
+      const message = document.getElementById('messageInput').value.trim();
+
+      if (!username || !message) {
+        alert('Please enter both a username and a message.');
+        return;
+      }
+
+      const timestamp = new Date().toLocaleTimeString();
+      const messageData = { username, message, timestamp };
+
+      appendMessage(messageData);
+      saveMessage(messageData);
+      document.getElementById('messageInput').value = '';
+    }
+
+    // Append message to chat box
+    function appendMessage({ username, message, timestamp }) {
+      const chatBox = document.getElementById('chatBox');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'chat-message';
+      msgDiv.innerHTML = `
+        <div class="meta"><strong>${username}</strong> at ${timestamp}</div>
+        <div class="text">${message}</div>
+      `;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Save messages to localStorage
+    function saveMessage(messageData) {
+      const messages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+      messages.push(messageData);
+      localStorage.setItem('chatMessages', JSON.stringify(messages));
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
